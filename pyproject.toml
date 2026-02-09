@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codesum"
+version = "0.1.0"
+description = "Generate LLM context packs for large C# (.NET) codebases."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+  "networkx>=3.2",
+  "pathspec>=0.12",
+  "tree_sitter>=0.21.3",
+  "tree_sitter_languages>=1.10.2",
+]
+
+[project.optional-dependencies]
+test = [
+  "pytest>=7.4",
+]
+
+[project.scripts]
+codesum = "codesum.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
